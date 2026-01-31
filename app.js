@@ -1,6 +1,19 @@
 const app = Vue.createApp({
-  // data, functions etc
-  // template: '<h2>I am the template</h2>',
+    data() {
+        return {
+            showBooks: true,
+            books: [
+                { title: 'name of the wind', author: 'patrick rothfuss'},
+                { title: 'Never Let Me Go', author: 'Marty McFly'},
+                { title: 'Sammy Best Day', author: 'Sammy'}
+            ]
+        }
+    },
+    methods: {
+        toggleBooks() {
+            this.showBooks = !this.showBooks
+        }
+    }
 })
 
 app.mount('#app')
