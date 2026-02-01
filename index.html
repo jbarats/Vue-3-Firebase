@@ -5,7 +5,7 @@
   <title>Learning Vue</title>
   <script src="https://unpkg.com/vue@3.0.0"></script>
   <style>
-    .box {
+    /* .box {
       padding: 100px 0;
       width: 400px;
       text-align: center;
@@ -13,19 +13,72 @@
       margin: 20px;
       display: inline-block;
     }
+
+    .bookshelf {
+      display: flexbox;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .shelf {
+      width: 100px;
+      background-color: aqua;
+    } */
+
+    body{
+      background: #eee;
+      max-width: 960px;
+      margin:20px
+    }
+
+    p, h3, ul {
+      margin: 0;
+      padding: 0
+    }
+
+
+    li {
+      list-style-type: none;
+      background: #fff;
+      margin: 20px auto;
+      padding: 10px 20px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    li.fav {
+      background: #ff9ed2;
+      color:white
+    }
   </style>
 </head>
 <body>
   <div id="app">
-    <span v-if="showBooks">  
-      <p>Books are</p>
-        <ul>
-          <li v-for="book in books">
-            <p>A book named {{book.title}} written by {{book.author}}</p>
-          </li>
-        </ul>
-    </span>
+
+
+
+    <!-- <div class="bookshelf">
+      <div class="shelf" v-for="book in books">{{book.author}}</div>
+    </div>
+
     <button @click="toggleBooks">
+      <span v-if="showBooks">Hide Books</span>
+      <span v-else>Show Books</span>
+    </button> -->
+    <div v-if="showBooks">
+      <ul>
+        <li v-for="book in books" :class="{ fav: book.isFav}">
+          <img :src="book.img" :alt="book.title">
+          <h3>{{book.title}}</h3>
+          <p>{{book.author}}</p>
+        </li>
+      </ul>
+    </div>
+    
+
+    <button @click="toggleShowBooks">
       <span v-if="showBooks">Hide Books</span>
       <span v-else>Show Books</span>
     </button>

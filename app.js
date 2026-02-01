@@ -3,14 +3,14 @@ const app = Vue.createApp({
         return {
             showBooks: true,
             books: [
-                { title: 'name of the wind', author: 'patrick rothfuss'},
-                { title: 'Never Let Me Go', author: 'Marty McFly'},
-                { title: 'Sammy Best Day', author: 'Sammy'}
+                { img: './assets/1.jpg', title: 'name of the wind', author: 'patrick rothfuss', isFav: true},
+                { img: './assets/2.jpg', title: 'Never Let Me Go', author: 'Marty McFly', isFav: false},
+                { img: './assets/3.jpg', title: 'Sammy Best Day', author: 'Sammy', isFav: false}
             ]
         }
     },
     methods: {
-        toggleBooks() {
+        toggleShowBooks() {
             this.showBooks = !this.showBooks
         }
     }
